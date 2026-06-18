@@ -1,6 +1,6 @@
 # Skill Library
 
-Public library for reusable Codex skills and agents.
+Public library for reusable skills and agents.
 
 This repository stores skills, references, and future agent definitions that can be installed, reused, and versioned across machines.
 
