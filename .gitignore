@@ -1,0 +1,9 @@
+.DS_Store
+.codex/
+.agents/
+*.log
+node_modules/
+dist/
+build/
+.env
+.env.*
