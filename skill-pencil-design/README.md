@@ -6,11 +6,12 @@ This skill turns Pencil `.pen` files into a disciplined design-to-code workflow:
 
 ## What It Does
 
-- Bootstraps every task by reading the live `execute` scripting grammar via `read_skill()` instead of assuming a fixed API — Pencil's MCP tool surface varies between setups, so this skill never hardcodes it.
-- Enforces reuse-first rules: existing components, design tokens, and assets before creating new ones.
-- Checks for layout overflow and verifies each section with a screenshot before moving on.
-- Runs a design ↔ real-code parity loop using the Pencil `browser` tool (load a live page, screenshot it, compare, iterate).
-- Documents a caching caveat: a page that hasn't reloaded can make a correct layout look broken — reload before trusting a stale-looking screenshot.
+- Bootstraps every task by reading the live `execute` scripting reference via `read_skill()` instead of assuming a fixed API — Pencil's MCP tool surface varies between setups, so this skill never hardcodes it.
+- Documents the real `execute` API (`Insert`/`Copy`/`Update`/`Replace`/`Get`/`SetVariables`/`Generate`/`TakeScreenshot`/`Export`/`FindEmptySpace`) as a quick reference, kept subordinate to whatever `read_skill()` returns live.
+- Enforces reuse-first rules: existing components (via `Copy` + `descendants` overrides), design tokens (`GetVariables`/`SetVariables`), and assets before creating new ones.
+- Detects layout overflow with `Get`'s `ctx.problems` flag and verifies each section with a `TakeScreenshot` before moving on.
+- Explains the async-generation caveat: `Generate` for AI/SVG artwork returns before the result lands, so an early screenshot showing an empty frame is expected, not a bug — check the node's `placeholder` flag instead of re-generating too early.
+- Runs a design ↔ real-code parity loop using the Pencil `browser` tool (load a live page, screenshot it, compare, iterate) — distinct from `TakeScreenshot`, which only renders the canvas itself.
 - Keeps each `.pen` file next to the project it belongs to — no shared or centralized design folder.
 
 ## Example Prompts
