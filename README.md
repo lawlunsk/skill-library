@@ -9,6 +9,7 @@ This repository stores skills, references, and future agent definitions that can
 | Path | Description |
 | --- | --- |
 | `skill-excalidraw-diagram/` | Skill for generating Excalidraw diagrams from text content. |
+| `skill-pencil-design/` | Skill for designing and verifying UIs with Pencil (pen.dev) .pen files. |
 
 ## Structure
 
